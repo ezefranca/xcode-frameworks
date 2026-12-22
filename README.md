@@ -1,125 +1,164 @@
-# xcode-frameworks  
-[![Swift Build and Release](https://github.com/ezefranca/xcode-frameworks/actions/workflows/swift.yml/badge.svg)](https://github.com/ezefranca/xcode-frameworks/actions/workflows/swift.yml)
+<p align="center">
+  <img src="assets/logo.svg" width="96" height="96" alt="xcode-frameworks logo">
+</p>
 
-A command-line tool built on top of [XcodeProj](https://github.com/tuist/XcodeProj) for managing frameworks and xcframeworks in an Xcode project. This tool helps you automate the process of embedding, signing, and managing frameworks, including detecting duplicates and fixing them.
+<h1 align="center">xcode-frameworks</h1>
 
-## Motivation
+<p align="center">
+  Lets agents and pipelines read and set how an Xcode project links and embeds its frameworks.
+</p>
 
-We often work on projects that share frameworks with common dependencies, which need to be integrated manually for various reasons. Due to this, dependencies can sometimes be duplicated, resulting in duplicated symbols and compilation errors. Additionally, some third-party vendor frameworks need to be set to embed and sign, which can lead to crashes if not configured correctly.
+<p align="center">
+  <a href="https://github.com/ezefranca/xcode-frameworks/actions/workflows/ci.yml"><img src="https://github.com/ezefranca/xcode-frameworks/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/ezefranca/xcode-frameworks/tags"><img src="https://img.shields.io/github/v/tag/ezefranca/xcode-frameworks?label=version" alt="Latest version"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-blue" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Swift-5.10%2B-orange" alt="Swift 5.10 or later">
+  <img src="https://img.shields.io/badge/install-Homebrew-yellow" alt="Installs with Homebrew">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+</p>
 
-This tool was created to automate these tasks and eliminate the need for manual configuration in Xcode.
+---
 
-> [!NOTE]  
-> This is a work in progress (WIP). Contributions are welcome!
+<p align="center">
+  <img src="assets/demo.gif" width="753" alt="xcode-frameworks listing the frameworks of a project, finding duplicates, fixing them, and setting one to Embed &amp; Sign">
+</p>
 
-https://github.com/user-attachments/assets/54fcabaf-1712-4577-a21f-1a2e511a4044
+## What it is, and what it is not
 
-## Table of Contents
+`xcode-frameworks` does what the **Frameworks, Libraries, and Embedded Content** table of a target does in Xcode, from a command: it lists what each target links, finds the same framework added twice, and sets a framework to Embed & Sign, Embed Without Signing or Do Not Embed.
 
-- [Installation](#installation)
-- [Usage](#usage)
-- [Subcommands](#subcommands)
-  - [list](#list)
-  - [duplicates](#duplicates)
-  - [fix](#fix)
-  - [embed](#embed)
-  - [embed-sign](#embed-sign)
-- [License](#license)
+It exists because projects that add vendor frameworks by hand end up with the same dependency twice (duplicate symbols at build time) or a framework that is not embedded (a crash at launch), and fixing either meant opening Xcode and clicking.
 
-## Installation
+> [!IMPORTANT]
+> **It is not a replacement for `xcodebuild`**, and not a project generator. It does not build, and it does not add new files or packages to a project. It changes two things in `project.pbxproj`: which frameworks a target links more than once, and how each is embedded.
 
-1. **Clone the repository**:
+- **Deterministic.** The same project gives the same output, byte for byte: sorted, no colour, no symbols. The same change gives the same file.
+- **Made for agents.** Every command takes `--json`, and exit codes say what happened.
+- **Safe to try.** The commands that write take `--dry-run`, write only when something changes, and touch only `project.pbxproj`.
+- **Exact.** Names match whole, not in part. A name that is not in the project, or is in several targets, stops the command before anything is written.
 
-   ```bash
-   git clone https://github.com/ezefranca/xcode-framework.git
-   cd xcode-framework-manager
-   ```
+## Install
 
-2. **Install dependencies**:
-   You need to install the required Swift libraries before using this tool.
+**Homebrew** (this repository is its own tap):
 
-   ```bash
-   swift build
-   ```
-
-3. **Build the tool**:
-
-   ```bash
-   swift build -c release
-   ```
-
-4. **Install**:
-
-   To install the tool globally, use the following command:
-
-   ```bash
-   cp .build/release/xcode-frameworks /usr/local/bin/xcode-frameworks
-   ```
-
-## Usage
-
-This tool provides several subcommands to help you manage the frameworks in your Xcode projects. You can run the tool using the following syntax:
-
-```bash
-xcode-frameworks <subcommand> [options]
+```sh
+brew tap ezefranca/xcode-frameworks https://github.com/ezefranca/xcode-frameworks
+brew trust ezefranca/xcode-frameworks   # Homebrew asks this once for a tap that is not its own
+brew install xcode-frameworks
 ```
 
-## Subcommands
+**From source:**
 
-### list
-
-📋 **List all embedded frameworks and xcframeworks in the Xcode project.**
-
-**Usage**:
-
-```bash
-xcode-frameworks list <your-project-path>
+```sh
+make install                      # to /usr/local/bin
+make install PREFIX=$HOME/.local  # somewhere else
 ```
 
-### duplicates
+**As a Swift package**, to do the same from your own code:
 
-🔍 **Find and display duplicated frameworks in the Xcode project.**
-
-**Usage**:
-
-```bash
-xcode-frameworks duplicates <your-project-path>
+```swift
+.package(url: "https://github.com/ezefranca/xcode-frameworks.git", from: "0.1.0")
+// then depend on the product "XcodeFrameworksCore"
 ```
 
-### fix
+Needs macOS 14 or later and Xcode 16 or later to build.
 
-🔧 **Fix duplicated frameworks in the Xcode project by keeping only one instance.**
+## For agents
 
-**Usage**:
+`skills/xcode-frameworks/SKILL.md` is a skill for Claude Code: when to use the tool, which command answers which question, how to choose between the three embed settings, and what it cannot do.
 
-```bash
-xcode-frameworks fix <your-project-path>
+```sh
+make install-skill          # copies it to ~/.claude/skills/xcode-frameworks
+xcode-frameworks skill      # prints it, from a Homebrew install too
 ```
 
-### embed
+| Exit code | Meaning |
+|---|---|
+| 0 | Done |
+| 1 | Could not: no project, no such target or framework, a name in several targets |
+| 2 | Wrong arguments |
+| 3 | Duplicates found, with `duplicates --strict` |
 
-🗳️ **Update the embed status without signing the specified frameworks in the Xcode project.**
+Errors go to standard error as `error: …`. Standard output stays empty on failure.
 
-**Usage**:
+## Commands
 
-```bash
-xcode-frameworks embed <your-project-path> --frameworks <yours frameworks>...
+`[project]` is the `.xcodeproj`, or a folder holding exactly one. Left out, it is the current folder. Every command takes `--json`, and all but `targets` take `--target <name>`, which can be given more than once.
+
+| Command | What it does | In Xcode |
+|---|---|---|
+| `targets [project]` | Targets, with how many items each links and embeds | The target list |
+| `list [project]` | Frameworks, libraries and package products of each target, and how each is embedded | General → Frameworks, Libraries, and Embedded Content |
+| `duplicates [project]` | Names linked or embedded more than once in a target | Reading that table for each target |
+| `fix [project]` | Removes duplicates, leaving one of each | Selecting the extra rows and pressing − |
+| `embed-sign [project] --frameworks <name…>` | Sets Embed & Sign | The Embed pop-up |
+| `embed [project] --frameworks <name…>` | Sets Embed Without Signing | The Embed pop-up |
+| `do-not-embed [project] --frameworks <name…>` | Sets Do Not Embed; the framework stays linked | The Embed pop-up |
+| `skill` | Prints the agent skill | |
+
+Options:
+
+- `--dry-run` on `fix` and the three embed commands: says what would change and writes nothing.
+- `duplicates --strict` exits 3 when there are duplicates, for a pipeline step.
+- `--across-targets` on `duplicates` and `fix` also counts a name linked by more than one target. `fix --across-targets` unlinks it from every target but one.
+- `fix --strategy keep-first` (the default) or `keep-last`, in the order of the project.
+- `--all-targets` on the embed commands applies to every target that has the framework. Without it or `--target`, a framework that is in several targets is refused.
+- A framework name is its file name, with or without the extension: `Alamofire` or `Alamofire.xcframework`.
+
+### In a pipeline
+
+```sh
+# Fail the build when a framework was added twice.
+xcode-frameworks duplicates MyApp.xcodeproj --strict
 ```
 
-This subcommand allows you to embed frameworks into your Xcode project without signing them.
+### JSON
 
-### embed-sign
-
-🔒 **Update the embedding status to embed and sign the specified frameworks in the Xcode project.**
-
-**Usage**:
-
-```bash
-xcode-frameworks embed-sign <your-project-path> --frameworks <frameworks>...
+```console
+$ xcode-frameworks list Examples --target Kit --json
+[
+  {
+    "embed" : "do-not-embed",
+    "kind" : "framework",
+    "linked" : true,
+    "name" : "Beta.framework",
+    "path" : "Vendor/Beta.framework",
+    "target" : "Kit"
+  }
+]
 ```
 
-This subcommand allows you to embed frameworks into your Xcode project and sign them.
+`Examples/Sample.xcodeproj` is a made-up project with duplicates in it, to try the commands on.
+
+## How it works
+
+- The project file is read and written with [XcodeProj](https://github.com/tuist/XcodeProj). On projects made by Xcode, a change adds or removes only the lines of that change.
+- **Linked** is the target's Frameworks build phase. **Embedded** is its Copy Files phase whose destination is Frameworks, whatever its name; `CodeSignOnCopy` on the entry means signed.
+- **A duplicate** is the same file name more than once in one of those phases of one target. Two paths with the same name count.
+- When `fix` removes a linked copy, the embedded copy of that file goes with it, and the build file is removed from the project, not just from the phase.
+- Paths are shown relative to the project's folder, so output does not depend on where the project is checked out.
+
+## Limits
+
+- It does not add a framework to a target, and does not remove one that is linked once.
+- It does not look inside a framework: it cannot tell a static framework from a dynamic one, and does not check that the file exists.
+- `fix` takes entries out of the build phases. The file stays in the project navigator and on disk.
+- Setting a framework to Do Not Embed leaves an empty Embed Frameworks phase behind, as Xcode does.
+- Workspaces, CocoaPods and Swift package resolution are not touched. Give the `.xcodeproj`, not the `.xcworkspace`.
+- Xcode asks to reload a project that changes while it is open.
+
+## Development
+
+```sh
+swift build
+swift test
+make demo      # draws assets/demo.gif again from the command's real output
+```
+
+- `Sources/XcodeFrameworksCore` reads and changes the project; `Sources/xcode-frameworks/main.swift` is the command.
+- `Tests/Fixtures` builds a made-up project. `Tests/XcodeFrameworksCoreTests` checks reading, duplicates, the three embed settings and that the same change gives the same bytes. `Tests/CommandTests` runs the built command and checks arguments, output, exit codes and that `--dry-run` writes nothing. Both run in GitHub Actions on every push.
+- The version lives in `VERSION`, `XcodeFrameworksVersion.number`, the formula's tag and the top entry of `CHANGELOG.md`; a test fails if they disagree.
 
 ## License
 
-This project is licensed under the MIT License.
+MIT. See [LICENSE](LICENSE).

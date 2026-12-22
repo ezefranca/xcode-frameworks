@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+      - name: Release build runs on the example project
+        run: |
+          swift build -c release
+          bin="$(swift build -c release --show-bin-path)/xcode-frameworks"
+          "$bin" --version
+          "$bin" list Examples
+          "$bin" list Examples --json > first.json
+          "$bin" list Examples --json > second.json
+          cmp first.json second.json
+          # The example has duplicates on purpose: --strict must say so with exit 3.
+          code=0; "$bin" duplicates Examples --strict || code=$?
+          test "$code" -eq 3
+          "$bin" fix Examples --dry-run
+          git diff --exit-code Examples
+      - name: Formula syntax
+        run: ruby -c Formula/xcode-frameworks.rb

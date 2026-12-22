@@ -1,14 +1,25 @@
-PREFIX?=/usr/local
-INSTALL_NAME = xcode-frameworks
+PREFIX ?= /usr/local
+SKILLS ?= $(HOME)/.claude/skills
+
+.PHONY: build test install install-skill demo
 
 build:
-	swift package update
 	swift build -c release
 
-install: build
-	mkdir -p $(PREFIX)/bin
-	mv .build/release/xcode-frameworks .build/release/$(INSTALL_NAME)
-	install .build/release/$(INSTALL_NAME) $(PREFIX)/bin
+test:
+	swift test
 
-uninstall:
-	rm -f $(PREFIX)/bin/$(INSTALL_NAME)
+# Without Homebrew: make install, or make install PREFIX=$$HOME/.local
+install: build
+	install -d "$(PREFIX)/bin" "$(PREFIX)/share/xcode-frameworks/skills/xcode-frameworks"
+	install "$$(swift build -c release --show-bin-path)/xcode-frameworks" "$(PREFIX)/bin/xcode-frameworks"
+	install -m 644 skills/xcode-frameworks/SKILL.md "$(PREFIX)/share/xcode-frameworks/skills/xcode-frameworks/SKILL.md"
+
+# Gives Claude Code the skill, for every project of this user.
+install-skill:
+	install -d "$(SKILLS)/xcode-frameworks"
+	install -m 644 skills/xcode-frameworks/SKILL.md "$(SKILLS)/xcode-frameworks/SKILL.md"
+
+# Draws assets/demo.gif again from what the command prints for Examples/Sample.xcodeproj.
+demo: build
+	swift assets/demo.swift "$$(swift build -c release --show-bin-path)" Examples assets/demo.gif

@@ -1,0 +1,215 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 55;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		047ECC3819D9463A1778163A /* Beta.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C032E01951A959AF30EB6590 /* Beta.framework */; };
+		16EF8BAF75E21C4578C63828 /* Gamma in Frameworks */ = {isa = PBXBuildFile; productRef = E512444348E990FCE39C2B2B /* Gamma */; };
+		32AF41D793CDBCA3A13A2B7F /* Beta.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C032E01951A959AF30EB6590 /* Beta.framework */; };
+		3ADF9E8523952EED133A86A8 /* Alpha.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C6FDFECDB60B873F72D89243 /* Alpha.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		43E12D56F19D1967EBBD1B85 /* Delta.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CD9049E329560C36536E878A /* Delta.framework */; };
+		88F851F71E6E7C9579DF3C86 /* Alpha.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = A8D297F6E457CCDA9B50C4A5 /* Alpha.xcframework */; };
+		A21129D13A3A7238FE46035E /* usr/lib/libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = D3E0A5A7BF3AEEC14EF998B6 /* usr/lib/libz.tbd */; };
+		A9982E449BC1B78D7F08AC29 /* Beta.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C032E01951A959AF30EB6590 /* Beta.framework */; };
+		BE4EDD05F858AE6891D9E2D9 /* Alpha.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A8D297F6E457CCDA9B50C4A5 /* Alpha.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		CABD480093E1602BE3ACD77F /* Alpha.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6FDFECDB60B873F72D89243 /* Alpha.xcframework */; };
+		ED3E46C51978E56300B35787 /* Beta.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = C032E01951A959AF30EB6590 /* Beta.framework */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B0152D4A630AB5B0C1777E61 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				BE4EDD05F858AE6891D9E2D9 /* Alpha.xcframework in Embed Frameworks */,
+				3ADF9E8523952EED133A86A8 /* Alpha.xcframework in Embed Frameworks */,
+				ED3E46C51978E56300B35787 /* Beta.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A8D297F6E457CCDA9B50C4A5 /* Alpha.xcframework */ = {isa = PBXFileReference; path = Alpha.xcframework; sourceTree = "<group>"; };
+		C032E01951A959AF30EB6590 /* Beta.framework */ = {isa = PBXFileReference; path = Beta.framework; sourceTree = "<group>"; };
+		C6FDFECDB60B873F72D89243 /* Alpha.xcframework */ = {isa = PBXFileReference; path = Alpha.xcframework; sourceTree = "<group>"; };
+		CD9049E329560C36536E878A /* Delta.framework */ = {isa = PBXFileReference; path = Delta.framework; sourceTree = "<group>"; };
+		D3E0A5A7BF3AEEC14EF998B6 /* usr/lib/libz.tbd */ = {isa = PBXFileReference; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		41DD8CE936A7C8A0B0FED2D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9982E449BC1B78D7F08AC29 /* Beta.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4DFADE29750AF1680DBE15ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88F851F71E6E7C9579DF3C86 /* Alpha.xcframework in Frameworks */,
+				CABD480093E1602BE3ACD77F /* Alpha.xcframework in Frameworks */,
+				32AF41D793CDBCA3A13A2B7F /* Beta.framework in Frameworks */,
+				047ECC3819D9463A1778163A /* Beta.framework in Frameworks */,
+				16EF8BAF75E21C4578C63828 /* Gamma in Frameworks */,
+				43E12D56F19D1967EBBD1B85 /* Delta.framework in Frameworks */,
+				A21129D13A3A7238FE46035E /* usr/lib/libz.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		46D167C75BC44D0EDCC512DF /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				A8D297F6E457CCDA9B50C4A5 /* Alpha.xcframework */,
+				C032E01951A959AF30EB6590 /* Beta.framework */,
+				CD9049E329560C36536E878A /* Delta.framework */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		601AED86D96D6E174258727D = {
+			isa = PBXGroup;
+			children = (
+				46D167C75BC44D0EDCC512DF /* Vendor */,
+				A966A3907631FDE2B63D266F /* Other */,
+				D3E0A5A7BF3AEEC14EF998B6 /* usr/lib/libz.tbd */,
+			);
+			sourceTree = "<group>";
+		};
+		A966A3907631FDE2B63D266F /* Other */ = {
+			isa = PBXGroup;
+			children = (
+				C6FDFECDB60B873F72D89243 /* Alpha.xcframework */,
+			);
+			path = Other;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D898BFF68E0CE41426833924 /* App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DCC9BCDDE311E8ECA2284563 /* Build configuration list for PBXNativeTarget "App" */;
+			buildPhases = (
+				4DFADE29750AF1680DBE15ED /* Frameworks */,
+				B0152D4A630AB5B0C1777E61 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = App;
+			packageProductDependencies = (
+				E512444348E990FCE39C2B2B /* Gamma */,
+			);
+			productName = App;
+			productType = "com.apple.product-type.application";
+		};
+		EE31D330BD59709228AFD237 /* Kit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60D08878A34E2CD92B46178D /* Build configuration list for PBXNativeTarget "Kit" */;
+			buildPhases = (
+				41DD8CE936A7C8A0B0FED2D5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Kit;
+			packageProductDependencies = (
+			);
+			productName = Kit;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7E94E80BAB65A37AC5EF2448 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = BD36F0AAEB93F6E9B7E99BCF /* Build configuration list for PBXProject "Sample" */;
+			compatibilityVersion = "Xcode 14.0";
+			hasScannedForEncodings = 0;
+			mainGroup = 601AED86D96D6E174258727D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D898BFF68E0CE41426833924 /* App */,
+				EE31D330BD59709228AFD237 /* Kit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin XCBuildConfiguration section */
+		4BCBEBBD096C04F1E377B374 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		6F04F3E130AF94306900781B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		9C4F4D8055BC1F51CF7B8D1C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		60D08878A34E2CD92B46178D /* Build configuration list for PBXNativeTarget "Kit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BCBEBBD096C04F1E377B374 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BD36F0AAEB93F6E9B7E99BCF /* Build configuration list for PBXProject "Sample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F04F3E130AF94306900781B /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DCC9BCDDE311E8ECA2284563 /* Build configuration list for PBXNativeTarget "App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C4F4D8055BC1F51CF7B8D1C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E512444348E990FCE39C2B2B /* Gamma */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Gamma;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7E94E80BAB65A37AC5EF2448 /* Project object */;
+}
