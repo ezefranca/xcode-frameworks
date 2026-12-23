@@ -159,6 +159,16 @@ make demo      # draws assets/demo.gif again from the command's real output
 - `Tests/Fixtures` builds a made-up project. `Tests/XcodeFrameworksCoreTests` checks reading, duplicates, the three embed settings and that the same change gives the same bytes. `Tests/CommandTests` runs the built command and checks arguments, output, exit codes and that `--dry-run` writes nothing. Both run in GitHub Actions on every push.
 - The version lives in `VERSION`, `XcodeFrameworksVersion.number`, the formula's tag and the top entry of `CHANGELOG.md`; a test fails if they disagree.
 
+## The family
+
+Tools of the same shape, one for each thing Xcode keeps behind its windows: a native binary, `--json` on every command, and a skill for agents.
+
+- [xcode-permissions](https://github.com/ezefranca/xcode-permissions) reads, checks and sets the permissions an Xcode project declares.
+- [xcode-tools](https://github.com/ezefranca/xcode-tools) reaches what Xcode shows only in its windows.
+- [xcode-instruments](https://github.com/ezefranca/xcode-instruments) records Instruments traces and reads them as numbers.
+- [xcode-tests](https://github.com/ezefranca/xcode-tests) says which tests run, turns code coverage on and off, and reads what a run measured.
+- [xcode-assets](https://github.com/ezefranca/xcode-assets) finds the assets of an Xcode project that nothing uses, and eight other asset problems.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
